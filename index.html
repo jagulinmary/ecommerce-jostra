@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>test1</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Firebase v8-style compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+</head>
+
+<body>
+
+  <nav>
+    <div class="navbar">
+      <h1>Jostra</h1>
+      <div class="navbar-links">
+        <p class="navbar-link"><a href="indexx.html">Home</a></p>
+        <p class="navbar-link"><a href="search.html">Collection</a></p>
+        <p class="navbar-link"><a href="#" onclick="openModal()">SignUp</a></p>
+      </div>
+      <div class="navbar-menu-toggle" onclick="showNavbar()">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="auth-modal hidden">
+    <div class="container" style="position: relative;">
+
+      <!-- ❌ Close Button -->
+      <span class="close-modal" onclick="closeModal()" 
+            style="position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer;">
+        &times;
+      </span>
+
+      <div class="form-toggle">
+        <button onclick="showLogin()" class="toogle-btn">Login</button>
+        <button onclick="showSignup()" class="toogle-btn">Signup</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="form">
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email" required />
+        <input type="password" id="loginPassword" placeholder="Password" required />
+        <button type="button" onclick="loginUser()">Login</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signupForm" class="form hidden">
+        <h2>Signup</h2>
+        <input type="text" id="signupName" placeholder="Name" required />
+        <input type="email" id="signupEmail" placeholder="Email" required />
+        <input type="password" id="signupPassword" placeholder="Password" required />
+        <button type="button" onclick="signupUser()">Signup</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Side Navbar -->
+  <div class="side-navbar">
+    <p style="text-align: right;" onclick="closeNavbar()">
+      <i class="fa-solid fa-xmark"></i>
+    </p>
+    <div class="side-navbar-links">
+      <p class="side-navbar-link"><a href="indexx.html">Home</a></p>
+      <p class="side-navbar-link"><a href="search.html">Collection</a></p>
+        <p class="side-navbar-link"><a href="#" onclick="openModal()">SignUp</a></p>
+    </div>
+  </div>
+
+  <!-- Header Section -->
+  <div class="header">
+    <div>
+      <h1 style="color: #1D232C;">Level up Your style</h1>
+      <p>with our stunning Collections</p>
+<a href="search.html" class="header-button" style="text-decoration: none;">Shop Now</a>
+    </div>
+    <div>
+      <img class="header-image" src="https://plus.unsplash.com/premium_photo-1683121263622-664434494177?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" >
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <div class="service">
+    <div class="service-container-1">
+      <div>
+        <h2 style="padding-left:10px;">We Provide Best</h2>
+        <h2 style="padding-left:10px;">Customer Experience</h2>
+      </div>
+      <div>
+        <p style="padding-right: 10px;">|| we ensure that our customer have best shopping Experience</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter Section -->
+  <div class="news">
+    <h2>Join our News Letter</h2>
+    <p>Signup for our email newsletter to get exclusive discount and updates</p>
+    <div><input type="text" class="search"></div>
+    <div><button>Subscribe</button></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-container">
+      <div class="footer-box-1">
+        <h2 class="headingText">Jostra</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam nihil quae obcaecati minima, a error labore sapiente deserunt.</p>
+        <div class="footer-icon-container">
+          <i class="fa-brands fa-instagram" style="color:#ffffff;"></i>
+          <i class="fa-brands fa-twitter" style="color:#ffffff;"></i>
+          <i class="fa-brands fa-facebook" style="color:#ffffff;"></i>
+        </div>
+      </div>
+    </div>
+    <p>@ 2024 Jostra.com</p>
+  </div>
+
+  <!-- Firebase Config + Scripts -->
+  <script>
+    var sidenav = document.querySelector(".side-navbar");
+
+    function showNavbar() {
+      sidenav.style.left = "0";
+    }
+
+    function closeNavbar() {
+      sidenav.style.left = "-60%";
+    }
+
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyC55hDSQHEWe9x4UFLClvcD7pyQ37T2g4w",
+      authDomain: "jostra-auth.firebaseapp.com",
+      projectId: "jostra-auth",
+      storageBucket: "jostra-auth.appspot.com",
+      messagingSenderId: "818921736307",
+      appId: "1:818921736307:web:369c047c91323c2e894206"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    // Auth modal toggles
+    function showLogin() {
+      document.getElementById("loginForm").classList.remove("hidden");
+      document.getElementById("signupForm").classList.add("hidden");
+    }
+
+    function showSignup() {
+      document.getElementById("signupForm").classList.remove("hidden");
+      document.getElementById("loginForm").classList.add("hidden");
+    }
+
+    function openModal() {
+      document.getElementById("authModal").classList.remove("hidden");
+      showSignup();
+      document.getElementById("signupForm").reset();
+      document.getElementById("loginForm").reset();
+    }
+
+    function closeModal() {
+      document.getElementById("authModal").classList.add("hidden");
+      document.getElementById("signupForm").reset();
+      document.getElementById("loginForm").reset();
+    }
+
+    function loginUser() {
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+
+      if (!email || !password) {
+        alert("Fill in all fields.");
+        return;
+      }
+
+      auth.signInWithEmailAndPassword(email, password)
+        .then(() => {
+          alert("Login successful!");
+          closeModal();
+        })
+        .catch((error) => {
+          alert("Login failed: " + error.message);
+        });
+    }
+
+    function signupUser() {
+      const name = document.getElementById("signupName").value;
+      const email = document.getElementById("signupEmail").value;
+      const password = document.getElementById("signupPassword").value;
+
+      if (!name || !email || !password) {
+        alert("Fill in all fields.");
+        return;
+      }
+
+      auth.createUserWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+          const user = userCredential.user;
+          return user.updateProfile({ displayName: name });
+        })
+        .then(() => {
+          alert("Signup successful!");
+          document.getElementById("signupForm").reset();
+          closeModal();
+        })
+        .catch((error) => {
+          alert("Signup failed: " + error.message);
+        });
+    }
+
+
+
+
+
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    background-color: #1D232C;
+}
+
+h1{
+    color: #f2f4f7;
+}
+.navbar-links{
+display: flex;
+column-gap: 20px;
+}
+
+.navbar-link a{
+    text-decoration: none;
+    color: #f2f4f7;
+}
+
+.navbar-menu-toggle{
+    display: none;
+}
+
+
+
+.navbar-links a:hover{
+    text-decoration: underline;
+    color: #f2f4f7;
+}
+
+
+
+
+/* side navbar */
+.side-navbar{
+    background-color: #1D232C;
+    width: 50%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: -60%;
+    padding: 20px;
+    color: white;
+    transition: 2s;
+} 
+
+.side-navbar-link{
+    margin-bottom: 30px;
+}
+
+
+.side-navbar-links a{
+    text-decoration: none;
+    color: white;
+}
+
+.side-navbar-links a:hover{
+    text-decoration: underline;
+}
+
+/*Header*/
+
+.header{
+    display: flex;
+    justify-content: center;
+    gap:50px;
+    padding: 50px;
+}
+
+.header-button{
+   
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-top: 10px;
+    background-color: #1D232C;
+    color: white;
+    cursor: pointer;
+    
+
+
+  }
+
+img{
+
+    width: 300px;
+    height: 320px;
+    
+    object-fit: cover;
+    object-position: center center;
+    place-items: center;
+}
+
+ .service{
+    padding:10px;
+ }
+
+
+  .service-container-1{
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+}
+
+.news{
+
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.news input{
+
+    padding: 11px;
+    width: 80vw;
+    margin-bottom: 10px;
+    border:solid black 3px;
+}
+
+.news button{
+    margin-top: 10px;
+    color: #f2f4f7;
+    background-color: #1D232C;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.footer{
+    margin-top: 20px;
+    padding: 40px;
+    background-color: #1D232C;
+    color: #f2f4f7;
+}
+
+.toogle-btn:hover {
+  background-color: #333;
+}
+
+
+
+.product-section{
+
+    margin-top: 20px;
+
+}
+
+.product-search {
+    width: 80%;
+    border: solid black 2px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin: auto;
+}
+
+.product-search input {
+    border: none;
+    background-color: transparent;
+    width: 100%;
+    color: black;
+    user-select: text;
+}
+
+.product-search input:focus {
+    outline: none;
+    background-color: transparent;
+}
+
+.product-search input::selection {
+    background: transparent;
+    color: black;
+}
+
+
+.products{
+    
+    padding: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+
+
+.products {
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.products-box {
+  display: flex;
+  flex: 0 0 calc(33.333% - 20px); /* Three items per row */
+
+  flex-direction: column; /* Image on top, text below */
+  align-items: center;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.products-box img {
+  width: 100%;
+  height: 600px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.products-box p {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+
+/*media query*/
+@media screen and (max-width: 600px){
+
+
+    .navbar-menu-toggle{
+        display: block;
+    }
+    .navbar-links{
+        display: none;
+    }
+
+    .header-image{
+        display: none;
+    }
+    .service-container-1{
+        display: none;
+    }
+}
+
+/*form css */
+
+.auth-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgba(245, 241, 241, 0.85);
+  width: 100%;
+  height: 100%;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-modal .container {
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  color: black;
+  position: relative;
+  width: 300px;
+  
+}
+
+.hidden {
+  display: none;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: black;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+
+.auth-modal input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px; /* ← Adds space between inputs */
+  border: 1px solid #000;
+  border-radius: 4px;
+}
+
+
+.auth-modal button[type="button"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.auth-modal button[type="button"]:hover {
+  background: #333;
+}
+
+
+.toogle-btn{
+
+    background-color: black;
+    color:#f2f4f7;
+    padding: 10px;
+    border-radius: 7px;
+    
+
+}
+
+
+.hidden {
+  display: none;
+}
