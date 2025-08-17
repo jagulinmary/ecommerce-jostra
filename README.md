@@ -52,21 +52,4 @@ This is a beginner-friendly e-commerce project built using **HTML**, **CSS**, **
 Firebase is already configured in the code using Firebase v9 compatibility SDK.  
 You can replace your own Firebase config in both HTML files if needed.
 
----
 
-## 📸 Demo Preview
-
-![Preview Screenshot](https://your-image-link-if-hosted)
-
----
-
-## 📬 Feedback
-
-If you're learning or practicing, feel free to fork and improve it.  
-Suggestions and PRs are welcome!
-
----
-
-## 📄 License
-
-MIT License
